@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Valise-Cabine.fr</title>
+<meta name="description" content="Contactez Valise-Cabine.fr : questions sur les dimensions bagage, signalement d'erreur sur nos données compagnies, suggestions d'outils.">
+<link rel="canonical" href="https://gaffari6.github.io/valise-cabine/contact.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🧳</span> Valise-Cabine.fr</a>
+    <nav class="main">
+      <a href="index.html">Vérificateur</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Contact</div>
+
+<main>
+  <section class="block">
+    <h1 style="font-size:1.7rem;color:var(--primary-dark);margin-bottom:8px">Nous contacter</h1>
+    <p>Une question sur les dimensions de votre compagnie, une donnée à corriger ou une idée d'outil ? Écrivez-nous — nous répondons sous 48 h ouvrées.</p>
+
+    <div class="card" style="max-width:680px">
+      <div class="field">
+        <label for="cname">Votre nom</label>
+        <input type="text" id="cname" placeholder="Prénom Nom">
+      </div>
+      <div class="field">
+        <label for="cmail">Votre adresse e-mail</label>
+        <input type="email" id="cmail" placeholder="vous@exemple.fr">
+      </div>
+      <div class="field">
+        <label for="csubject">Sujet</label>
+        <select id="csubject">
+          <option>Question sur les dimensions d'une compagnie</option>
+          <option>Signaler une donnée erronée</option>
+          <option>Suggestion d'outil</option>
+          <option>Partenariat / publicité</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cmsg">Votre message</label>
+        <textarea id="cmsg" rows="6" placeholder="Votre message…"></textarea>
+      </div>
+      <button class="btn" id="send" type="button">Envoyer le message →</button>
+      <p class="hint" id="sent" style="display:none;margin-top:12px;color:var(--success)">✅ Message préparé — votre application de messagerie va s'ouvrir.</p>
+    </div>
+
+    <div class="card" style="max-width:680px;margin-top:22px">
+      <h2 style="font-size:1.15rem">Autre contact</h2>
+      <p><strong>E-mail :</strong> <a href="mailto:contact@valise-cabine.fr">contact@valise-cabine.fr</a></p>
+      <p><strong>Délai de réponse :</strong> 48 heures ouvrées</p>
+      <p class="hint">Pour toute demande liée à vos données personnelles, consultez notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Valise-Cabine.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Vérificateur de valise</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Valise-Cabine.fr — Tous droits réservés</div>
+</footer>
+
+<script>
+document.getElementById("send").addEventListener("click", function(){
+  var n = document.getElementById("cname").value;
+  var m = document.getElementById("cmail").value;
+  var s = document.getElementById("csubject").value;
+  var t = document.getElementById("cmsg").value;
+  if(!n || !m || !t){ alert("Merci de remplir votre nom, votre e-mail et votre message."); return; }
+  var body = encodeURIComponent("Nom : " + n + "\nE-mail : " + m + "\n\n" + t);
+  window.location.href = "mailto:contact@valise-cabine.fr?subject=" + encodeURIComponent(s) + "&body=" + body;
+  document.getElementById("sent").style.display = "block";
+});
+</script>
+
+</body>
+</html>

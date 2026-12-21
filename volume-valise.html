@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volume de Valise en Litres : Combien de Jours de Voyage ?</title>
+<meta name="description" content="Calculez le volume en litres de votre valise à partir de ses dimensions et le nombre de jours de voyage qu'il permet selon votre style (léger, normal, capricieux). Gratuit.">
+<link rel="canonical" href="https://gaffari6.github.io/valise-cabine/volume-valise.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🧳</span> Valise-Cabine.fr</a>
+    <nav class="main">
+      <a href="index.html">Vérificateur</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Volume de valise</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Immédiat</span>
+    <h1>Volume de <em>Valise en Litres</em></h1>
+    <p class="lead">Entrez les dimensions de votre valise : on calcule sa contenance réelle en litres, et combien de jours de voyage cela représente selon votre façon de faire les valises.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Dimensions de la valise</h2>
+
+        <div class="field">
+          <label for="len">Longueur — en cm</label>
+          <input type="number" id="len" min="10" max="120" step="0.5" placeholder="Ex : 55" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="wid">Largeur — en cm</label>
+          <input type="number" id="wid" min="10" max="100" step="0.5" placeholder="Ex : 35" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="hei">Hauteur / profondeur — en cm</label>
+          <input type="number" id="hei" min="10" max="120" step="0.5" placeholder="Ex : 25" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="style">Style de voyage</label>
+          <select id="style">
+            <option value="12">Léger — sacs pliés, 12 L par jour</option>
+            <option value="20" selected>Normal — vêtements + toilette, 20 L par jour</option>
+            <option value="30">Capricieux — chaussures, coiffeur, bric-à-brac, 30 L par jour</option>
+            <option value="8">Ultra-léger (sacs à dos) — 8 L par jour</option>
+          </select>
+        </div>
+        <button class="btn" id="calc" type="button">Calculer le volume →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="ph">Votre contenance s'affichera ici 👇</p>
+          <div id="body" style="display:none">
+            <div class="size" id="litres">—</div>
+            <div class="cup" id="days">—</div>
+            <p class="sub" id="sub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Capacité des formats courants</h3>
+        <table>
+          <thead><tr><th>Format</th><th>Dimensions</th><th>Volume</th></tr></thead>
+          <tbody>
+            <tr><td>Sac à dos 40 L</td><td>55 × 35 × 25 environ</td><td>≈ 48 L utiles</td></tr>
+            <tr><td>Cabine souple</td><td>55 × 40 × 20</td><td>≈ 40 L</td></tr>
+            <tr><td>Cabine rigide</td><td>55 × 35 × 25</td><td>≈ 44 L</td></tr>
+            <tr><td>Soute 20 pouces</td><td>55 × 35 × 23</td><td>≈ 40 L</td></tr>
+            <tr><td>Soute moyenne</td><td>70 × 45 × 30</td><td>≈ 85 L</td></tr>
+            <tr><td>Grande soute</td><td>80 × 50 × 35</td><td>≈ 125 L</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Combien de jours avec une valise de X litres ?</h2>
+      <p>Le volume d'une valise se calcule en multipliant <strong>longueur × largeur × hauteur</strong>, puis en divisant par 1 000 (1 dm³ = 1 litre). Une valise cabine de 55 × 35 × 25 cm affiche ainsi 48 125 cm³, soit <strong>environ 44 litres</strong> de contenance théorique. En pratique, retirez-en 10 à 15 % : les angles morts, les fermetures, la doublure et le compartiment frontal mangent du volume.</p>
+      <p>Le nombre de jours dépend ensuite de votre <strong>style de voyage</strong>. Le repère le plus fiable reste le <strong>litre par jour</strong> :</p>
+      <ul>
+        <li><strong>8 L/jour</strong> — ultraléger : 2-3 t-shirts, sous-vêtements, trousse minuscule (sac à dos cabine).</li>
+        <li><strong>12 L/jour</strong> — léger : vêtements fins pliés, pas de chaussures de rechange.</li>
+        <li><strong>20 L/jour</strong> — normal : la moyenne, avec une paire de chaussures de plus et des produits de toilette.</li>
+        <li><strong>30 L/jour</strong> — capricieux : coiffure, chaussures multiples, cadeaux, matériel photo…</li>
+      </ul>
+      <p>Une cabine de 44 L utiles fait donc <strong>2 jours en style capricieux</strong>, <strong>3 jours en style normal</strong>, et <strong>5 à 6 jours en léger</strong>. C'est pour ça qu'un week-end se fait très bien en cabine, mais qu'un mois de voyage en cabine demande de la laverie.</p>
+
+      <h3>Optimiser le volume d'une valise cabine</h3>
+      <ol>
+        <li><strong>Rouler les vêtements</strong> au lieu de les plier : gain réel de 20 à 30 % de place.</li>
+        <li><strong>Les sacs de compression</strong> : réduisent les pulls de moitié, mais ajouteront du poids — surveillez la limite kilos.</li>
+        <li><strong>Chaussures dans les poches latérales</strong> et chaussettes dedans : c'est du volume perdu sinon.</li>
+        <li><strong>Trousses à dos plat</strong> : une trousse rigide de 6 cm mange une couche entière de vêtements.</li>
+      </ol>
+      <div class="notice">
+        💡 Pensez aussi au <strong>poids</strong> : 44 litres remplis de livres, ça dépasse vite les 10 kg autorisés. Utilisez le <a href="index.html">vérificateur valise cabine</a> pour contrôler dimensions et poids ensemble.
+      </div>
+      <p>Enfin, si vous hésitez entre deux formats, comparez le <strong>volume utile</strong> et non le volume annoncé : une valise rigide annonce souvent un volume brut généreux, mais ses angles arrondis lui font perdre 10 % de capacité par rapport à un modèle aux parois droites de même gabarit.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Valise-Cabine.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Vérificateur de valise</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Valise-Cabine.fr — Tous droits réservés · Outil indicatif, vérifiez les conditions chez votre compagnie.</div>
+</footer>
+
+<script>
+(function(){
+  function fr(n){ return (Math.round(n*10)/10).toLocaleString("fr-FR"); }
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var L = parseFloat(document.getElementById("len").value);
+    var W = parseFloat(document.getElementById("wid").value);
+    var H = parseFloat(document.getElementById("hei").value);
+    var perDay = parseFloat(document.getElementById("style").value);
+
+    if(isNaN(L) || isNaN(W) || isNaN(H)){
+      alert("Veuillez saisir les 3 dimensions de la valise.");
+      return;
+    }
+
+    var brut = L * W * H;          // cm³
+    var litres = brut / 1000;      // L théoriques
+    var utile = litres * 0.87;     // −13 % pour angles, fermetures, doublure
+    var jours = utile / perDay;
+
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("litres").textContent = fr(utile) + " L utiles";
+    document.getElementById("days").textContent = "≈ " + Math.floor(jours) + " jour" + (Math.floor(jours) > 1 ? "s" : "") + " de voyage";
+    document.getElementById("sub").textContent =
+      "Volume brut : " + fr(litres) + " L (L × l × H ÷ 1 000), moins 13 % de volume réellement utilisable. Style « " +
+      (perDay <= 8 ? "ultra-léger" : perDay <= 12 ? "léger" : perDay <= 20 ? "normal" : "capricieux") + " » à " + fr(perDay) + " L par jour.";
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Volume brut<b>' + fr(litres) + ' L</b></div>' +
+      '<div class="eq">Volume utile<b>' + fr(utile) + ' L</b></div>' +
+      '<div class="eq">L / jour<b>' + fr(perDay) + ' L</b></div>' +
+      '<div class="eq">Jours plausibles<b>' + fr(jours) + ' j</b></div>';
+  });
+})();
+</script>
+
+</body>
+</html>

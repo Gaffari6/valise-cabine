@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convertisseur Pouces ↔ cm pour Valise Cabine (avec règle d'épaisseur)</title>
+<meta name="description" content="Convertissez les dimensions de votre valise entre pouces et centimètres et vérifiez l'épaisseur : outil gratuit pour bagages cabine américains et internationaux.">
+<link rel="canonical" href="https://gaffari6.github.io/valise-cabine/convertisseur-pouces.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🧳</span> Valise-Cabine.fr</a>
+    <nav class="main">
+      <a href="index.html">Vérificateur</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Conversisseur pouces ↔ cm</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Immédiat</span>
+    <h1>Convertisseur <em>Pouces ↔ cm</em></h1>
+    <p class="lead">Aux États-Unis et au Royaume-Uni, les bagages s'affichent en pouces (22 × 14 × 9 in). Convertissez vos dimensions, vérifiez l'épaisseur avec la règle, et repassez en centimètres pour vérifier votre valise.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Convertir une dimension</h2>
+
+        <div class="field">
+          <label for="len">Longueur</label>
+          <input type="number" id="len" step="0.1" placeholder="Ex : 22" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="wid">Largeur</label>
+          <input type="number" id="wid" step="0.1" placeholder="Ex : 14" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="hei">Hauteur</label>
+          <input type="number" id="hei" step="0.1" placeholder="Ex : 9" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="unit">Unités saisies</label>
+          <select id="unit">
+            <option value="in">Pouces (in) → centimètres</option>
+            <option value="cm">Centimètres → pouces</option>
+          </select>
+        </div>
+        <button class="btn" id="convert" type="button">Convertir →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="ph">La conversion s'affichera ici 👇</p>
+          <div id="body" style="display:none">
+            <div class="size" id="out">—</div>
+            <p class="sub" id="sub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="rule" style="display:none"></div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Conversions cabine classiques</h3>
+        <table>
+          <thead><tr><th>Pouces</th><th>Centimètres</th><th>Usage</th></tr></thead>
+          <tbody>
+            <tr><td>22 × 14 × 9 in</td><td>56 × 36 × 23 cm</td><td>USA (Delta, United, American)</td></tr>
+            <tr><td>21.5 × 15.5 × 9.5 in</td><td>55 × 39 × 24 cm</td><td>Certains vols USA</td></tr>
+            <tr><td>21.7 × 15.7 × 9.8 in</td><td>55 × 40 × 25 cm</td><td>Europe / Asie</td></tr>
+            <tr><td>15.7 × 11.8 × 7.9 in</td><td>40 × 30 × 20 cm</td><td>Sac personnel / low-cost</td></tr>
+            <tr><td>1 in</td><td>2,54 cm</td><td>Règle de base</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Pourquoi convertir ses dimensions de valise en pouces ?</h2>
+      <p>Les compagnies américaines (Delta, United, American Airlines) et certaines anglo-saxonnes affichent leurs limites en <strong>pouces</strong> : un bagage cabine standard y est annoncé en <strong>22 × 14 × 9 pouces</strong>, soit 56 × 36 × 23 cm. Si vous achetez une valise aux États-Unis, sur Amazon US ou dans un magasin, les dimensions indiquées sont souvent en pouces — et une différence de 0,5 in, soit 1,3 cm, suffit à faire dépasser la limite européenne de 55 cm.</p>
+      <p>La conversion est simple : <strong>1 pouce = 2,54 cm</strong> exactement. Multipliez chaque dimension par 2,54 pour passer en cm, divisez par 2,54 pour revenir en pouces. C'est ce que fait ce convertisseur sur les trois dimensions à la fois, avec un tableau récapitulatif.</p>
+
+      <h3>La règle d'épaisseur : le point souvent oublié</h3>
+      <p>Une valise « plate » de 56 × 36 × 23 cm passe, la même gonflée de 2 cm non. La <strong>règle d'épaisseur</strong> consiste à ne jamais charger votre valise au-delà de sa profondeur nominale : une fois fermée, si la fermeture bulle ou le tissu dépasse de plus de <strong>1 à 2 cm</strong> du cadre, le sac risque de ne plus entrer dans le gabarit de contrôle des compagnies (le cadre métallique ou la cage en plastique du comptoir).</p>
+      <ul>
+        <li>Valise <strong>rigide</strong> : l'épaisseur est fixe, aucun risque tant qu'elle se ferme.</li>
+        <li>Valise <strong>souple</strong> : chargez jusqu'à ce que le tissu reste <strong>1 cm sous le bord</strong> de la fermeture.</li>
+        <li>Sac de voyage <strong>type duffle</strong> : le plus risqué, il se déforme et dépasse facilement de 3 à 5 cm.</li>
+      </ul>
+      <div class="notice">
+        💡 Astuce : après conversion, revenez au <a href="index.html">vérificateur valise cabine</a> et saisissez les valeurs en cm pour obtenir le verdict de votre compagnie.
+      </div>
+      <p>Notez aussi que la <strong>poignée télescopique</strong> compte dans la longueur pour la plupart des compagnies : une valise dont le corps mesure 54 cm mais dont la poignée remonte à 57 cm une fois sortie est souvent refusée. Mesurez toujours avec la poignée rentrée mais les roulettes comprises.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Valise-Cabine.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Vérificateur de valise</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Valise-Cabine.fr — Tous droits réservés · Outil indicatif, vérifiez les conditions chez votre compagnie.</div>
+</footer>
+
+<script>
+(function(){
+  function fr(n, d){ return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toLocaleString("fr-FR", {minimumFractionDigits:0, maximumFractionDigits:d}); }
+
+  document.getElementById("convert").addEventListener("click", function(){
+    var L = parseFloat(document.getElementById("len").value);
+    var W = parseFloat(document.getElementById("wid").value);
+    var H = parseFloat(document.getElementById("hei").value);
+    var unit = document.getElementById("unit").value;
+
+    if(isNaN(L) && isNaN(W) && isNaN(H)){
+      alert("Saisissez au moins une dimension à convertir.");
+      return;
+    }
+
+    var k = (unit === "in") ? 2.54 : 1/2.54;
+    var toCm = (unit === "in");
+    var dims = [];
+    if(!isNaN(L)) dims.push(L*k);
+    if(!isNaN(W)) dims.push(W*k);
+    if(!isNaN(H)) dims.push(H*k);
+
+    var outStr = dims.map(function(v){ return fr(v,1); }).join(" × ") + (toCm ? " cm" : " in");
+
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("out").textContent = outStr;
+    document.getElementById("sub").textContent = toCm
+      ? "Multiplication par 2,54 — c'est la dimension à comparer aux limites européennes."
+      : "Division par 2,54 — c'est l'affichage que vous verrez aux États-Unis.";
+
+    // Épaisseur : 3e dimension si présente
+    var rule = document.getElementById("rule");
+    if(dims.length === 3){
+      var thick = dims[2];
+      var maxThick = toCm ? 25 : 9.84;
+      var marge = maxThick - thick;
+      rule.style.display = "block";
+      if(marge >= 0){
+        rule.innerHTML = "📏 <strong>Épaisseur : " + fr(thick,1) + (toCm ? " cm" : " in") + "</strong> — marge de " + fr(marge,1) + (toCm ? " cm" : " in") + " avant la limite de " + fr(maxThick,1) + (toCm ? " cm" : " in") + ". Chargez-la en gardant " + fr(Math.min(marge-1,2),1) + (toCm ? " cm" : " in") + " de réserve : c'est la règle d'épaisseur.";
+      } else {
+        rule.innerHTML = "⚠️ <strong>Épaisseur trop forte :</strong> vous dépassez de " + fr(-marge,1) + (toCm ? " cm" : " in") + " sur la 3ᵉ dimension. Fermez la valise moins chargée ou prenez un format plus fin.";
+      }
+    } else {
+      rule.style.display = "none";
+    }
+
+    // Équivalences
+    var eq = "";
+    dims.forEach(function(v, i){
+      var labels = ["Longueur","Largeur","Hauteur"];
+      var other = toCm ? fr(v/2.54,1) + " in" : fr(v*2.54,1) + " cm";
+      eq += '<div class="eq">' + labels[i] + '<b>' + other + '</b></div>';
+    });
+    document.getElementById("eqs").innerHTML = eq;
+  });
+})();
+</script>
+
+</body>
+</html>

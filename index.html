@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vérificateur de Valise Cabine : Dimensions & Poids par Compagnie</title>
+<meta name="description" content="Vérifiez si votre valise cabine passe : dimensions (L×l×H) et poids selon votre compagnie aérienne. Conforme ou dépassement, marge en cm et supplément estimé. Gratuit.">
+<link rel="canonical" href="https://gaffari6.github.io/valise-cabine/">
+<meta property="og:title" content="Vérificateur de Valise Cabine Gratuit">
+<meta property="og:description" content="Entrez vos dimensions et votre poids, choisissez votre compagnie : conforme ou non, marge en cm, supplément estimé.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Vérificateur de Valise Cabine",
+  "url":"https://gaffari6.github.io/valise-cabine/",
+  "applicationCategory":"TravelApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🧳</span> Valise-Cabine.fr</a>
+    <nav class="main">
+      <a href="index.html">Vérificateur</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Vérificateur de <em>Valise Cabine</em></h1>
+    <p class="lead">Votre valise dépasse ? Entrez les dimensions (L × l × H) et le poids, choisissez votre compagnie : on vous dit si c'est conforme, la marge en centimètres sur chaque dimension, et le supplément estimé en cas de dépassement.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre valise et votre vol</h2>
+
+        <div class="field">
+          <label for="airline">Compagnie aérienne</label>
+          <select id="airline">
+            <option value="iata">Norme IATA cabine (55 × 35 × 25)</option>
+            <option value="airfrance">Air France</option>
+            <option value="transavia">Transavia</option>
+            <option value="easyjet">easyJet</option>
+            <option value="ryanair">Ryanair</option>
+            <option value="vueling">Vueling</option>
+            <option value="lufthansa">Lufthansa</option>
+            <option value="klm">KLM</option>
+            <option value="sas">SAS</option>
+            <option value="turkish">Turkish Airlines</option>
+            <option value="emirates">Emirates</option>
+            <option value="qatar">Qatar Airways</option>
+            <option value="united">United Airlines</option>
+            <option value="delta">Delta Air Lines</option>
+            <option value="american">American Airlines</option>
+            <option value="jal">Japan Airlines</option>
+            <option value="soute">Norme IATA soute (90 × 75 × 43)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="len">Longueur de la valise — en cm</label>
+          <input type="number" id="len" min="20" max="120" step="0.5" placeholder="Ex : 55" inputmode="decimal">
+          <p class="hint">La plus grande dimension, poignée comprise selon les compagnies.</p>
+        </div>
+
+        <div class="field">
+          <label for="wid">Largeur — en cm</label>
+          <input type="number" id="wid" min="10" max="100" step="0.5" placeholder="Ex : 35" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="hei">Hauteur — en cm</label>
+          <input type="number" id="hei" min="10" max="120" step="0.5" placeholder="Ex : 23" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="wt">Poids de la valise chargée — en kg</label>
+          <input type="number" id="wt" min="0" max="40" step="0.1" placeholder="Ex : 9.5" inputmode="decimal">
+          <p class="hint">Laissez vide si la compagnie ne limite pas le poids en cabine.</p>
+        </div>
+
+        <button class="btn" id="check" type="button">Vérifier ma valise →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre verdict s'affichera ici 👇<br>Saisissez vos dimensions puis cliquez sur « Vérifier ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="verdict">—</div>
+            <div class="cup" id="allowed">—</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div id="detail" style="display:none;margin-top:16px">
+          <table>
+            <thead>
+              <tr><th>Élément</th><th>Votre valise</th><th>Maximum</th><th>Marge</th></tr>
+            </thead>
+            <tbody id="detailBody"></tbody>
+          </table>
+        </div>
+
+        <div class="notice" id="fee" style="display:none"></div>
+
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Astuce : mesurez la valise <strong>chargée et fermée</strong>, poignée et roulettes comprises — c'est ce que la compagnie mesure au comptoir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="frais-depassement.html">
+        <div class="ico">💶</div>
+        <h3>Frais de dépassement</h3>
+        <p>Combien coûte un dépassement de dimension ou de poids selon la compagnie.</p>
+      </a>
+      <a class="tool-card" href="convertisseur-pouces.html">
+        <div class="ico">🔁</div>
+        <h3>Convertisseur pouces ↔ cm</h3>
+        <p>Les bagages américains sont en pouces : convertissez et vérifiez l'épaisseur.</p>
+      </a>
+      <a class="tool-card" href="volume-valise.html">
+        <div class="ico">📦</div>
+        <h3>Volume & jours de voyage</h3>
+        <p>Contenance en litres de votre valise et nombre de jours que ça fait selon le style.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Quelle taille de valise cabine pour quelle compagnie ?</h2>
+      <p>Il n'existe pas <strong>une</strong> règle unique de valise cabine : chaque compagnie fixe ses propres limites de dimensions et de poids, et elles varient beaucoup. La norme internationale IATA recommande <strong>55 × 35 × 25 cm</strong> pour un bagage cabine, mais Ryanair n'autorise que <strong>40 × 20 × 25 cm</strong> pour le sac offert, easyJet accepte <strong>56 × 45 × 25 cm</strong> avec priorité, et Emirates plafonne le poids à <strong>7 kg</strong> quand Air France et KLM en acceptent 12. C'est exactement pour cela que vérifier sa valise avant le départ — et non à la porte d'embarquement — est la seule façon d'éviter un supplément de 20 à 100 €.</p>
+      <p>Ce vérificateur compare <strong>chaque dimension séparément</strong> (longueur, largeur, hauteur) à la limite de la compagnie choisie et affiche la <strong>marge en centimètres</strong> : négative si vous dépassez, positive si vous êtes en sécurité. Le poids saisi est confronté au poids autorisé, et si un dépassement est détecté, le site estime le <strong>supplément probable</strong> à payer au comptoir d'enregistrement, sur la base des grilles tarifaires publiques (données vérifiées début 2026, à confirmer auprès de la compagnie avant le vol).</p>
+
+      <h3>Comment bien mesurer sa valise</h3>
+      <ol>
+        <li><strong>Fermez et chargez-la</strong> : une valise souple gonfle de 2 à 4 cm une fois pleine.</li>
+        <li><strong>Mesurez avec une mètre ruban</strong>, en incluant poignée télescopique et roulettes, selon la règle de la compagnie.</li>
+        <li><strong>Pesez-la</strong> sur une balance de cuisine avant de partir.</li>
+        <li><strong>Comparez aux limites</strong> ci-dessus, puis dans le <a href="convertisseur-pouces.html">convertisseur pouces/cm</a> si vous voyagez aux États-Unis.</li>
+      </ol>
+
+      <div class="notice">
+        ⚠️ <strong>Les dimensions de cabine changent régulièrement</strong> (tarifs, conditions tarifaires, aéronefs). Les données intégrées ont été vérifiées début 2026 et sont fournies à titre indicatif : confirmez toujours les conditions exactes sur le site de votre compagnie avant le jour du vol.
+      </div>
+
+      <h3>Les 4 erreurs qui font refuser une valise en cabine</h3>
+      <ul>
+        <li><strong>Les roulettes et la poignée</strong> dépassent de 1 à 3 cm — la mesure se fait poignée baissée, roulettes comprises.</li>
+        <li><strong>Le sac acheté en duty-free</strong> s'ajoute à la valise et fait dépasser le total autorisé.</li>
+        <li><strong>Le poids</strong> : facilement oublié, surtout chez Emirates, Qatar ou les compagnies low-cost.</li>
+        <li><strong>Un sac de siège</strong> qui n'est pas dimensionné (les sacs à dos larges dépassent souvent les 40 cm de hauteur autorisés).</li>
+      </ul>
+      <p>En cas de doute, la règle simple : <strong>55 × 35 × 25 cm et 10 kg</strong> est accepté dans la grande majorité des compagnies européennes. Si votre valise est juste au-dessus, utilisez le <a href="frais-depassement.html">simulateur de frais</a> pour décider si vaut mieux la laisser à la maison que de payer le supplément.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Quelle est la taille maximale d'une valise cabine en Europe ?</summary>
+      <p>Il n'y a pas de taille unique : la norme IATA est de 55 × 35 × 25 cm, mais chaque compagnie décide. En Europe, on retrouve surtout 55 × 40 × 23 cm (Lufthansa, SAS, Turkish), 55 × 35 × 25 cm (Air France, Transavia, KLM) et des limites plus petites chez les low-cost (Ryanair 40 × 20 × 25 cm hors priorité).</p>
+    </details>
+    <details>
+      <summary>Le poids est-il contrôlé pour un bagage cabine ?</summary>
+      <p>Oui, chez la plupart des compagnies : 8 à 12 kg selon les transporteurs (7 kg chez Emirates et Qatar). Les compagnies low-cost contrôlent surtout les dimensions ; les compagnies long-courrier pèsent plus souvent. Un dépassement de 1 à 2 kg est parfois toléré, mais ce n'est jamais garanti.</p>
+    </details>
+    <details>
+      <summary>Les roulettes et la poignée comptent-elles dans les dimensions ?</summary>
+      <p>Oui, dans la quasi-totalité des cas : la valise est mesurée fermée, avec la poignée télescopique rentrée mais les roulettes comptées. Prévoyez 1 à 3 cm de marge par rapport à la limite affichée.</p>
+    </details>
+    <details>
+      <summary>Combien coûte un dépassement de bagage cabine ?</summary>
+      <p>Comptez 20 à 100 € selon la compagnie : un dépassement de poids coûte souvent 10 à 25 € par kg au comptoir, un dépassement de dimension peut entraîner l'obligation de mettre le sac en soute (40 à 60 €) ou un refus pur et simple. Le <a href="frais-depassement.html">simulateur de frais</a> chiffre votre cas précis.</p>
+    </details>
+    <details>
+      <summary>Une valise souple ou rigide est-elle acceptée plus facilement ?</summary>
+      <p>Les valises rigides au format cabine (55 × 35 × 25) passent mieux au contrôle car elles ne gonflent pas. Une valise souple bien chargée dépasse souvent de 2 à 4 cm : chargez-la moins et vérifiez avec le calculateur une fois fermée.</p>
+    </details>
+    <details>
+      <summary>Puis-je prendre un sac de plus en cabine ?</summary>
+      <p>La plupart des compagnies autorisent un petit sac personnel (sac à dos, sac ordinateur) sous le siège en plus de la valise cabine. Sa limite est souvent 40 × 30 × 15 ou 45 × 36 × 20 cm. Il ne faut pas que les deux sacs dépassent ensemble les dimensions admises.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Valise-Cabine.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur, vos mesures ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Vérificateur de valise</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Valise-Cabine.fr — Tous droits réservés · Outil indicatif, vérifiez les conditions chez votre compagnie.</div>
+</footer>
+
+<script>
+(function(){
+  // Données bagages cabine par compagnie — vérifiées début 2026 (indicatif)
+  var AIRLINES = {
+    iata:      {name:"Norme IATA cabine", l:55, w:35, h:25, kg:null, feeDim:0,  feeKg:0},
+    soute:     {name:"Norme IATA soute",  l:90, w:75, h:43, kg:23,   feeDim:0,  feeKg:0},
+    airfrance: {name:"Air France",        l:55, w:35, h:25, kg:12,   feeDim:50, feeKg:15},
+    transavia: {name:"Transavia",         l:55, w:35, h:25, kg:10,   feeDim:45, feeKg:12},
+    easyjet:   {name:"easyJet",           l:56, w:45, h:25, kg:10,   feeDim:40, feeKg:12},
+    ryanair:   {name:"Ryanair",           l:55, w:40, h:20, kg:10,   feeDim:50, feeKg:11},
+    vuling:    {name:"Vueling",           l:55, w:40, h:20, kg:10,   feeDim:45, feeKg:11},
+    lufthansa: {name:"Lufthansa",         l:55, w:40, h:23, kg:8,    feeDim:50, feeKg:20},
+    klm:       {name:"KLM",               l:55, w:35, h:25, kg:12,   feeDim:45, feeKg:15},
+    sas:       {name:"SAS",               l:55, w:40, h:23, kg:8,    feeDim:45, feeKg:20},
+    turkish:   {name:"Turkish Airlines",  l:55, w:40, h:23, kg:8,    feeDim:40, feeKg:15},
+    emirates:  {name:"Emirates",          l:55, w:38, h:20, kg:7,    feeDim:40, feeKg:20},
+    qatar:     {name:"Qatar Airways",     l:50, w:37, h:25, kg:7,    feeDim:45, feeKg:22},
+    united:    {name:"United Airlines",   l:56, w:35, h:22, kg:23,   feeDim:30, feeKg:20},
+    delta:     {name:"Delta Air Lines",   l:56, w:35, h:23, kg:23,   feeDim:30, feeKg:20},
+    american:  {name:"American Airlines", l:56, w:36, h:23, kg:23,   feeDim:30, feeKg:20},
+    jal:       {name:"Japan Airlines",    l:55, w:40, h:25, kg:10,   feeDim:40, feeKg:15}
+  };
+
+  function fr(n){ return (Math.round(n*10)/10).toLocaleString("fr-FR"); }
+
+  function check(){
+    var a = AIRLINES[document.getElementById("airline").value];
+    var L = parseFloat(document.getElementById("len").value);
+    var W = parseFloat(document.getElementById("wid").value);
+    var H = parseFloat(document.getElementById("hei").value);
+    var kg = parseFloat(document.getElementById("wt").value);
+
+    if(isNaN(L) || isNaN(W) || isNaN(H)){
+      alert("Veuillez saisir les 3 dimensions de votre valise (longueur, largeur, hauteur).");
+      return;
+    }
+
+    var dims = [
+      {label:"Longueur", val:L, max:a.l},
+      {label:"Largeur",  val:W, max:a.w},
+      {label:"Hauteur",  val:H, max:a.h}
+    ];
+    var over = [];
+    dims.forEach(function(d){ d.marge = d.max - d.val; if(d.marge < 0) over.push(d); });
+    var kgOver = (a.kg !== null && !isNaN(kg)) ? kg - a.kg : 0;
+
+    var ok = over.length === 0 && kgOver <= 0;
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("detail").style.display = "block";
+
+    document.getElementById("verdict").textContent = ok ? "✅ Conforme" : "❌ Dépassement";
+    document.getElementById("verdict").style.color = ok ? "var(--success)" : "#c62828";
+    document.getElementById("allowed").textContent = a.name + " · max " + a.l + " × " + a.w + " × " + a.h + " cm" + (a.kg !== null ? " · " + a.kg + " kg" : "");
+
+    var margeMin = Math.min(dims[0].marge, dims[1].marge, dims[2].marge);
+    if(ok){
+      document.getElementById("resultSub").textContent = "Vous êtes en règle. Marge la plus faible : " + fr(margeMin) + " cm" + (a.kg !== null && !isNaN(kg) ? " et " + fr(a.kg - kg) + " kg de marge sur le poids." : ".");
+    } else {
+      var msgs = [];
+      if(over.length) msgs.push(over.map(function(d){ return d.label + " +" + fr(-d.marge) + " cm"; }).join(", "));
+      if(kgOver > 0) msgs.push("poids +" + fr(kgOver) + " kg");
+      document.getElementById("resultSub").textContent = "Vous dépassez sur : " + msgs.join(" · ") + ".";
+    }
+
+    // Tableau détail
+    var html = "";
+    dims.forEach(function(d){
+      var col = d.marge < 0 ? "style=\"color:#c62828;font-weight:700\"" : "style=\"color:var(--success);font-weight:700\"";
+      html += "<tr><td>" + d.label + "</td><td>" + fr(d.val) + " cm</td><td>" + d.max + " cm</td><td " + col + ">" + (d.marge >= 0 ? "+" : "") + fr(d.marge) + " cm</td></tr>";
+    });
+    if(a.kg !== null){
+      var kgCol = kgOver > 0 ? "style=\"color:#c62828;font-weight:700\"" : "style=\"color:var(--success);font-weight:700\"";
+      html += "<tr><td>Poids</td><td>" + (isNaN(kg) ? "—" : fr(kg) + " kg") + "</td><td>" + a.kg + " kg</td><td " + kgCol + ">" + (isNaN(kg) ? "—" : (kgOver >= 0 ? "+" : "") + fr(-kgOver) + " kg") + "</td></tr>";
+    }
+    document.getElementById("detailBody").innerHTML = html;
+
+    // Supplément estimé
+    var fee = document.getElementById("fee");
+    if(ok){
+      fee.style.display = "none";
+    } else {
+      var total = (over.length ? a.feeDim : 0) + (kgOver > 0 ? Math.ceil(kgOver) * a.feeKg : 0);
+      fee.style.display = "block";
+      fee.innerHTML = "💶 <strong>Supplément estimé : " + (total > 0 ? "environ " + total + " €" : "à la discrétion de l'équipe au comptoir") + "</strong> (" +
+        (over.length ? a.feeDim + " € pour le dépassement de dimension" : "") +
+        (over.length && kgOver > 0 ? " + " : "") +
+        (kgOver > 0 ? Math.ceil(kgOver) + " kg × " + a.feeKg + " €" : "") +
+        "). Indication basée sur les tarifs publics 2026 — à confirmer chez la compagnie.";
+    }
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  document.getElementById("check").addEventListener("click", check);
+  document.getElementById("reset").addEventListener("click", function(){
+    ["len","wid","hei","wt"].forEach(function(id){ document.getElementById(id).value = ""; });
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("detail").style.display = "none";
+    document.getElementById("fee").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>

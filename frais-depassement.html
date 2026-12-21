@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur de Frais de Dépassement Bagage Cabine : Combien ça Coûte ?</title>
+<meta name="description" content="Combien coûte un dépassement de valise cabine ? Simulez le supplément (dimension et poids) par compagnie : Air France, Ryanair, easyJet, Transavia, Lufthansa… Gratuit.">
+<link rel="canonical" href="https://gaffari6.github.io/valise-cabine/frais-depassement.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🧳</span> Valise-Cabine.fr</a>
+    <nav class="main">
+      <a href="index.html">Vérificateur</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Frais de dépassement</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Immédiat</span>
+    <h1>Simulateur de <em>Frais de Dépassement</em></h1>
+    <p class="lead">Dépassement de dimension, dépassement de poids, ou les deux ? Entrez votre valise et votre compagnie : on estime ce que le comptoir va vous faire payer.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre dépassement</h2>
+
+        <div class="field">
+          <label for="airline">Compagnie aérienne</label>
+          <select id="airline">
+            <option value="airfrance">Air France</option>
+            <option value="transavia">Transavia</option>
+            <option value="easyjet">easyJet</option>
+            <option value="ryanair">Ryanair</option>
+            <option value="vueling">Vueling</option>
+            <option value="lufthansa">Lufthansa</option>
+            <option value="klm">KLM</option>
+            <option value="sas">SAS</option>
+            <option value="turkish">Turkish Airlines</option>
+            <option value="emirates">Emirates</option>
+            <option value="qatar">Qatar Airways</option>
+            <option value="united">United Airlines</option>
+            <option value="delta">Delta Air Lines</option>
+            <option value="american">American Airlines</option>
+            <option value="jal">Japan Airlines</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dimOver">Dépassement de dimension — en cm au-delà de la limite</label>
+          <input type="number" id="dimOver" min="0" max="30" step="0.5" placeholder="Ex : 2 (laisser 0 si conforme)" inputmode="decimal">
+          <p class="hint">Exemple : valise de 57 cm pour une limite de 55 → saisissez 2.</p>
+        </div>
+
+        <div class="field">
+          <label for="kgOver">Dépassement de poids — en kg au-delà de la limite</label>
+          <input type="number" id="kgOver" min="0" max="20" step="0.1" placeholder="Ex : 1.5" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="nb">Nombre de valises concernées</label>
+          <select id="nb">
+            <option value="1">1 valise</option>
+            <option value="2">2 valises</option>
+            <option value="3">3 valises</option>
+          </select>
+        </div>
+
+        <button class="btn" id="calc" type="button">Estimer le frais →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="ph">Votre estimation s'affichera ici 👇</p>
+          <div id="body" style="display:none">
+            <div class="size" id="total">—</div>
+            <div class="cup" id="verdict">—</div>
+            <p class="sub" id="sub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice">
+          ⚠️ Estimation indicative basée sur les tarifs publics 2026. Les frais réels varient selon la période, la destination et la façon dont le sac est présenté au comptoir (parfois il n'est tout simplement pas accepté en cabine).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Combien coûte réellement un dépassement de bagage cabine ?</h2>
+      <p>Le supplément n'est jamais le même d'une compagnie à l'autre, ni d'un vol à l'autre. Deux grandes familles de tarifs se rencontrent :</p>
+      <ul>
+        <li><strong>Le forfait de dimension</strong> : si le sac dépasse, il est refusé en cabine et envoyé en soute (ou refusé s'il n'y a pas de place). Comptez <strong>30 à 50 €</strong> en Europe, davantage en intercontinental.</li>
+        <li><strong>Le tarif au kilo</strong> : pour le poids, la facture est calculée <strong>par kg entamé</strong>, généralement entre <strong>10 et 22 € le kilo</strong> selon les compagnies.</li>
+      </ul>
+      <p>Le calcul le plus fréquent : forfait dimension + (kg qui dépassent × tarif au kilo). Une valise de 57 cm et 12 kg chez Air France (limite 55 × 35 × 25 et 12 kg) vous coûte ainsi environ <strong>50 €</strong>, alors que la même valise chez Ryanair, si elle passe en cabine avec priorité, peut ne rien coûter si elle reste dans les limites… et coûter jusqu'à <strong>60 €</strong> au comptoir si elle déborde.</p>
+
+      <h3>Payer au comptoir ou mettre en soute ?</h3>
+      <p>Trois issues possibles, dans l'ordre de coût croissant :</p>
+      <ol>
+        <li><strong>Aucun frais</strong> : l'agent passe l'éponge (fréquent pour 1-2 cm ou 1 kg de plus).</li>
+        <li><strong>Supplément</strong> : vous payez le dépassement et gardez le sac en cabine.</li>
+        <li><strong>Envoi en soute</strong> : le sac part en soute, souvent au prix d'un bagage enregistré payé à l'avance (20-40 €), voire refusé si la soute est pleine.</li>
+      </ol>
+      <div class="notice">
+        💡 <strong>Le bon réflexe</strong> : vérifiez votre valise avec le <a href="index.html">vérificateur principal</a> la veille du vol, et payez en ligne le bagage enregistré si vous savez qu'elle dépasse — c'est toujours moins cher qu'au comptoir.
+      </div>
+      <p>Enfin, les <strong>tarifs de soute</strong> changent selon la saison : un vol de juillet affiche souvent des prix plus élevés qu'un vol de mars. Les montants intégrés dans ce simulateur correspondent aux fourchettes observées début 2026.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Valise-Cabine.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Vérificateur de valise</a>
+      <a href="frais-depassement.html">Frais de dépassement</a>
+      <a href="convertisseur-pouces.html">Convertisseur pouces</a>
+      <a href="volume-valise.html">Volume de valise</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Valise-Cabine.fr — Tous droits réservés · Outil indicatif, vérifiez les conditions chez votre compagnie.</div>
+</footer>
+
+<script>
+(function(){
+  // Fourchettes tarifaires 2026 (indicatif)
+  var FEES = {
+    airfrance: {name:"Air France", feeDim:50, feeKg:15},
+    transavia: {name:"Transavia", feeDim:45, feeKg:12},
+    easyjet:   {name:"easyJet", feeDim:40, feeKg:12},
+    ryanair:   {name:"Ryanair", feeDim:50, feeKg:11},
+    vuling:    {name:"Vueling", feeDim:45, feeKg:11},
+    lufthansa: {name:"Lufthansa", feeDim:50, feeKg:20},
+    klm:       {name:"KLM", feeDim:45, feeKg:15},
+    sas:       {name:"SAS", feeDim:45, feeKg:20},
+    turkish:   {name:"Turkish Airlines", feeDim:40, feeKg:15},
+    emirates:  {name:"Emirates", feeDim:40, feeKg:20},
+    qatar:     {name:"Qatar Airways", feeDim:45, feeKg:22},
+    united:    {name:"United Airlines", feeDim:30, feeKg:20},
+    delta:     {name:"Delta Air Lines", feeDim:30, feeKg:20},
+    american:  {name:"American Airlines", feeDim:30, feeKg:20},
+    jal:       {name:"Japan Airlines", feeDim:40, feeKg:15}
+  };
+
+  function fr(n){ return (Math.round(n*10)/10).toLocaleString("fr-FR"); }
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var f = FEES[document.getElementById("airline").value];
+    var d = parseFloat(document.getElementById("dimOver").value) || 0;
+    var k = parseFloat(document.getElementById("kgOver").value) || 0;
+    var nb = parseInt(document.getElementById("nb").value, 10);
+
+    if(d <= 0 && k <= 0){
+      alert("Aucun dépassement saisi : si votre valise est conforme, aucun frais à payer !");
+      return;
+    }
+
+    var parts = [];
+    var one = 0;
+    if(d > 0){ one += f.feeDim; parts.push("dimension : " + f.feeDim + " €"); }
+    if(k > 0){ var kgFee = Math.ceil(k) * f.feeKg; one += kgFee; parts.push("poids : " + Math.ceil(k) + " kg × " + f.feeKg + " € = " + kgFee + " €"); }
+    var total = one * nb;
+
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("total").textContent = "≈ " + total + " €";
+    document.getElementById("verdict").textContent = f.name + " · estimation pour " + nb + " valise" + (nb > 1 ? "s" : "");
+    document.getElementById("sub").textContent = "Détail par valise : " + parts.join(" + ") + ".";
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Par valise<b>' + one + ' €</b></div>' +
+      '<div class="eq">Poids en plus<b>' + (k > 0 ? Math.ceil(k) + " kg" : "—") + '</b></div>' +
+      '<div class="eq">Dimension en plus<b>' + (d > 0 ? fr(d) + " cm" : "—") + '</b></div>';
+  });
+})();
+</script>
+
+</body>
+</html>
