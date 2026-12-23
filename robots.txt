@@ -3,4 +3,4 @@ Allow: /
 Disallow: /mentions-legales.html
 Disallow: /confidentialite.html
 
-Sitemap: https://valise-cabine.pages.dev/sitemap.xml
+Sitemap: https://verifier-valise-cabine.pages.dev/sitemap.xml
