@@ -118,5 +118,133 @@ document.getElementById("send").addEventListener("click", function(){
 <script>
 (function(){try{var k='rgpd_consent';if(localStorage.getItem(k)){return}var b=document.getElementById('rgpd');if(!b)return;b.style.display='block';function done(v){try{localStorage.setItem(k,v)}catch(e){}b.parentNode.removeChild(b)}document.getElementById('rgpd-ok').addEventListener('click',function(){done('accepted')});document.getElementById('rgpd-no').addEventListener('click',function(){done('refused')});}catch(e){}})();
 </script>
+<script>
+/* Snippet Centrale — injecté avant </body> de chaque page des 10 sites.
+   1) compte les visites (anonyme)  2) affiche pub/popup du site  3) thèmes clair/sombre/3e couleur */
+(function () {
+  var A = 'https://zg-admin-7q4x9m2w8k5r3t6y1u8i4o7p0a2s5d8f3g6h9j1l.contactnous20.workers.dev';
+  var SITE = (location.pathname.split('/').filter(Boolean)[0] || '');
+  if (!SITE || !A || A.indexOf('__') === 0) return;
+
+  /* ---------- 1. mesure d'audience anonyme ---------- */
+  try {
+    var payload = JSON.stringify({ site: SITE, path: location.pathname });
+    if (navigator.sendBeacon) navigator.sendBeacon(A + '/beacon', payload);
+    else fetch(A + '/beacon', { method: 'POST', body: payload, keepalive: true, headers: { 'content-type': 'application/json' } });
+  } catch (e) {}
+
+  /* ---------- styles ---------- */
+  var css = document.createElement('style');
+  css.textContent =
+    '.zg-ad{position:fixed;left:0;right:0;z-index:9990;background:#fff8e6;border-top:2px solid #f0b429;color:#3a2f10;' +
+    'font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:10px 44px 10px 16px;' +
+    'box-shadow:0 -6px 24px rgba(0,0,0,.15);display:flex;gap:12px;align-items:center;flex-wrap:wrap}' +
+    '.zg-ad strong{font-size:14px}.zg-ad a{color:#8a5b00;font-weight:700}' +
+    '.zg-ad .zg-x,.zg-pop .zg-x{position:absolute;right:8px;top:6px;background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:inherit}' +
+    '.zg-pop{position:fixed;inset:0;background:rgba(10,6,14,.62);z-index:9995;display:flex;align-items:center;justify-content:center;padding:20px}' +
+    '.zg-pop-in{position:relative;background:var(--surface,#fff);color:var(--text,#222);border-radius:16px;max-width:420px;width:100%;' +
+    'padding:26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.4);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}' +
+    '.zg-pop-in h3{margin:0 0 8px;font-size:19px}.zg-pop-in a{display:inline-block;margin-top:12px;background:var(--primary,#c2185b);' +
+    'color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700}' +
+    '.zg-themes{position:fixed;right:12px;bottom:12px;z-index:9991;display:flex;gap:6px;background:var(--surface,#fff);' +
+    'border:1px solid var(--border,#e6dae4);border-radius:999px;padding:6px 8px;box-shadow:0 6px 20px rgba(0,0,0,.16)}' +
+    '.zg-themes button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}' +
+    '.zg-themes button.on{border-color:var(--text,#333)}';
+  document.head.appendChild(css);
+
+  /* ---------- 3. thèmes ---------- */
+  function applyTheme(t, c) {
+    var r = document.documentElement;
+    if (t === 'dark') {
+      r.style.setProperty('--bg', '#141019'); r.style.setProperty('--surface', '#1e1829');
+      r.style.setProperty('--text', '#f1ebf6'); r.style.setProperty('--muted', '#a99cb5');
+      r.style.setProperty('--border', '#2f2740'); r.style.setProperty('--primary-light', '#2a1230');
+      r.style.setProperty('--shadow', '0 4px 20px rgba(0,0,0,.45)');
+      r.style.setProperty('color-scheme', 'dark');
+    } else if (t === 'third') {
+      r.style.setProperty('--bg', c.bg3 || '#101828'); r.style.setProperty('--surface', '#1a2338');
+      r.style.setProperty('--text', c.tx3 || '#e8eefc'); r.style.setProperty('--muted', '#9fb0d0');
+      r.style.setProperty('--border', '#2b3a5c'); r.style.setProperty('--primary', c.accent || '#4f7cff');
+      r.style.setProperty('--primary-dark', c.accent || '#4f7cff'); r.style.setProperty('color-scheme', 'dark');
+    } else {
+      ['--bg','--surface','--text','--muted','--border','--primary','--primary-dark','--primary-light','--shadow','color-scheme'].forEach(function (p) { r.style.removeProperty(p); });
+    }
+    if (c.accent && t !== 'third') { r.style.setProperty('--primary', c.accent); r.style.setProperty('--accent', c.accent); }
+  }
+
+  function buildThemes(c) {
+    var t = c.themes || {};
+    var opts = [];
+    if (t.light !== false) opts.push(['light', '☀️', '#fff']);
+    if (t.dark !== false) opts.push(['dark', '🌙', '#141019']);
+    if (t.third) opts.push(['third', '🎨', t.bg3 || '#101828']);
+    if (opts.length < 2) { if (t.def) applyTheme(t.def, t); return; }
+    var cur = localStorage.getItem('zg_theme') || t.def || 'light';
+    applyTheme(cur, t);
+    var box = document.createElement('div');
+    box.className = 'zg-themes';
+    box.setAttribute('aria-label', 'Choisir le thème');
+    opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.title = o[0]; b.textContent = o[1];
+      b.style.background = o[2];
+      if (o[0] === cur) b.className = 'on';
+      b.onclick = function () {
+        cur = o[0]; localStorage.setItem('zg_theme', cur); applyTheme(cur, t);
+        [].forEach.call(box.children, function (x) { x.className = ''; });
+        b.className = 'on';
+      };
+      box.appendChild(b);
+    });
+    document.body.appendChild(box);
+  }
+
+  /* ---------- 2. pub + popup ---------- */
+  function buildAds(c) {
+    if (c.bannerOn && (c.bannerTitle || c.bannerText || c.customHtml)) {
+      var pos = c.bannerPos || 'bottom';
+      var ad = document.createElement('div');
+      ad.className = 'zg-ad';
+      if (pos === 'top') ad.style.top = '0';
+      else ad.style.bottom = '0';
+      ad.innerHTML =
+        (c.bannerTitle ? '<strong>' + c.bannerTitle + '</strong>' : '') +
+        (c.bannerText ? '<span>' + c.bannerText + '</span>' : '') +
+        (c.bannerHref ? '<a href="' + c.bannerHref + '" target="_blank" rel="sponsored nofollow noopener">En savoir plus →</a>' : '') +
+        (c.customHtml ? '<span>' + c.customHtml + '</span>' : '') +
+        '<button class="zg-x" type="button" aria-label="Fermer">×</button>';
+      ad.querySelector('.zg-x').onclick = function () { ad.remove(); };
+      document.body.appendChild(ad);
+      // évite le chevauchement avec le bandeau cookies
+      var shift = function () {
+        var rg = document.getElementById('rgpd');
+        if (rg && pos === 'bottom' && rg.offsetHeight) ad.style.bottom = rg.offsetHeight + 'px';
+      };
+      setTimeout(shift, 400); setTimeout(shift, 1500); setTimeout(shift, 4000);
+    }
+    if (c.popupOn && c.popupTitle && !sessionStorage.getItem('zg_pop')) {
+      setTimeout(function () {
+        var p = document.createElement('div');
+        p.className = 'zg-pop';
+        p.innerHTML = '<div class="zg-pop-in"><button class="zg-x" type="button" aria-label="Fermer">×</button>' +
+          '<h3>' + c.popupTitle + '</h3>' +
+          (c.popupText ? '<p>' + c.popupText + '</p>' : '') +
+          (c.popupHref ? '<a href="' + c.popupHref + '" target="_blank" rel="sponsored nofollow noopener">Découvrir</a>' : '') +
+          '</div>';
+        var close = function () { sessionStorage.setItem('zg_pop', '1'); p.remove(); };
+        p.querySelector('.zg-x').onclick = close;
+        p.onclick = function (e) { if (e.target === p) close(); };
+        document.body.appendChild(p);
+      }, 6000);
+    }
+  }
+
+  fetch(A + '/config/' + encodeURIComponent(SITE))
+    .then(function (r) { return r.json(); })
+    .then(function (c) { if (!c) return; buildAds(c); buildThemes(c); })
+    .catch(function () {});
+})();
+
+</script>
 </body>
 </html>
